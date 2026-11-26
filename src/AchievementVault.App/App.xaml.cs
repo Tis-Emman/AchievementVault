@@ -83,6 +83,17 @@ public partial class App : Application
         int fi = Array.IndexOf(e.Args, "--filter");
         if (fi >= 0 && fi + 1 < e.Args.Length && Enum.TryParse<AchievementFilter>(e.Args[fi + 1], true, out var filter)) _vm.Filter = filter;
 
+        // --update-now: install the latest release without asking (for scripting / testing the updater).
+        if (e.Args.Contains("--update-now"))
+        {
+            await _vm.CheckUpdatesAsync(userInitiated: true);
+            if (_vm.AvailableUpdate is { } upd && !UpdateService.IsDevBuild)
+            {
+                try { await UpdateService.InstallAsync(upd); ExitApp(); return; }
+                catch (Exception ex) { Log.Error("Update failed", ex); }
+            }
+        }
+
         // --no-scan: show the vault as it is without scanning or watching (handy for demos and troubleshooting).
         if (e.Args.Contains("--no-scan")) return;
         try { await Engine.StartAsync(); }
