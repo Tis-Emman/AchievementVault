@@ -40,6 +40,8 @@ public sealed class MainViewModel : Observable
         OpenDataFolderCommand = new RelayCommand(_ => Open(_engine.Paths.Root));
         ShowPageCommand = new RelayCommand(p => { if (p is string s && Enum.TryParse<Page>(s, out var pg)) CurrentPage = pg; });
         SetFilterCommand = new RelayCommand(p => { if (p is string s && Enum.TryParse<AchievementFilter>(s, out var f)) Filter = f; });
+        InstallUpdateCommand = new RelayCommand(async _ => await InstallUpdateAsync(), _ => HasUpdate && !IsBusy);
+        CheckUpdatesCommand = new RelayCommand(async _ => await CheckUpdatesAsync(userInitiated: true));
 
         LoadSettings();
         Reload();
@@ -150,11 +152,76 @@ public sealed class MainViewModel : Observable
     public int MaxBackupMB { get => _maxBackupMb; set { if (Set(ref _maxBackupMb, Math.Clamp(value, 50, 1_000_000))) SaveSettings(); } }
     public string DataFolder => _engine.Paths.Root;
 
+    // ---------------------------------------------------------------- updates
+
+    public event Action? ExitRequested;
+
+    public string VersionText => $"Version {UpdateService.CurrentVersion.ToString(3)}" + (UpdateService.IsDevBuild ? " (development build)" : "");
+
+    private bool _checkUpdates;
+    public bool CheckForUpdates { get => _checkUpdates; set { if (Set(ref _checkUpdates, value)) { _engine.Settings.CheckForUpdates = value; _engine.UpdateSettings(_engine.Settings); } } }
+
+    private UpdateInfo? _update;
+    public UpdateInfo? AvailableUpdate
+    {
+        get => _update;
+        private set { Set(ref _update, value); Raise(nameof(HasUpdate)); Raise(nameof(UpdateButtonText)); }
+    }
+    public bool HasUpdate => _update is not null;
+    public string UpdateButtonText => _update is null ? "" : $"⬆ Update to {_update.Tag}";
+
+    private string _updateStatus = "";
+    public string UpdateStatus { get => _updateStatus; set => Set(ref _updateStatus, value); }
+
+    public async Task CheckUpdatesAsync(bool userInitiated)
+    {
+        if (!userInitiated && !_engine.Settings.CheckForUpdates) return;
+        try
+        {
+            UpdateStatus = "Checking for updates…";
+            AvailableUpdate = await UpdateService.CheckAsync();
+            UpdateStatus = AvailableUpdate is null ? $"You're up to date ({UpdateService.CurrentVersion.ToString(3)})." : $"{AvailableUpdate.Tag} is available.";
+            if (AvailableUpdate is not null) StatusText = $"Achievement Vault {AvailableUpdate.Tag} is available. Click \"Update\" in the top bar.";
+        }
+        catch (Exception ex)
+        {
+            UpdateStatus = "Couldn't check for updates: " + ex.Message;
+            if (userInitiated) Log.Warn("Update check failed: " + ex.Message);
+        }
+    }
+
+    private async Task InstallUpdateAsync()
+    {
+        if (_update is null) return;
+        if (UpdateService.IsDevBuild)
+        {
+            MessageBox.Show("This is a development build, so it won't replace itself. Download the new version from GitHub instead.",
+                "Achievement Vault", MessageBoxButton.OK, MessageBoxImage.Information);
+            Process.Start(new ProcessStartInfo(_update.ReleaseUrl) { UseShellExecute = true });
+            return;
+        }
+        var notes = _update.Notes.Length > 600 ? _update.Notes[..600] + "…" : _update.Notes;
+        if (MessageBox.Show($"Install Achievement Vault {_update.Tag}?\n\nThe app will close, update and reopen. Your vault data isn't touched.\n\n{notes}",
+                "Update available", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        IsBusy = true;
+        try
+        {
+            await UpdateService.InstallAsync(_update, new Progress<string>(s => StatusText = s));
+            ExitRequested?.Invoke();
+        }
+        catch (Exception ex)
+        {
+            Log.Error("Update failed", ex);
+            MessageBox.Show("The update couldn't be installed: " + ex.Message, "Achievement Vault", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+        finally { IsBusy = false; }
+    }
+
     private void LoadSettings()
     {
         var s = _engine.Settings;
         _startWithWindows = s.StartWithWindows; _popups = s.ShowUnlockPopups; _backups = s.BackupSaves;
-        _scanSteam = s.ScanSteam; _scanEpic = s.ScanEpic; _keepBackups = s.KeepBackupsPerGame; _rescanMinutes = s.RescanMinutes; _maxBackupMb = s.MaxBackupMBPerGame;
+        _scanSteam = s.ScanSteam; _scanEpic = s.ScanEpic; _keepBackups = s.KeepBackupsPerGame; _rescanMinutes = s.RescanMinutes; _maxBackupMb = s.MaxBackupMBPerGame; _checkUpdates = s.CheckForUpdates;
         ScanFolders.Clear();
         foreach (var f in s.ScanFolders) ScanFolders.Add(f);
         SteamAccounts.Clear();
@@ -203,6 +270,8 @@ public sealed class MainViewModel : Observable
     public ICommand OpenDataFolderCommand { get; }
     public ICommand ShowPageCommand { get; }
     public ICommand SetFilterCommand { get; }
+    public ICommand InstallUpdateCommand { get; }
+    public ICommand CheckUpdatesCommand { get; }
 
     // ---------------------------------------------------------------- loading
 
@@ -411,6 +480,7 @@ public sealed class MainViewModel : Observable
         SelectedGame = _allGames.FirstOrDefault(g => g.Id == gameId) ?? SelectedGame;
     }
 }
+
 
 
 

@@ -93,6 +93,8 @@
                     <RadioButton Style="{StaticResource NavTab}" Content="Settings" IsChecked="{Binding IsSettings}" GroupName="nav"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Button Content="{Binding UpdateButtonText}" Command="{Binding InstallUpdateCommand}" Style="{StaticResource Primary}"
+                            Visibility="{Binding HasUpdate, Converter={StaticResource Vis}}" Background="{StaticResource Green}" BorderBrush="{StaticResource Green}"/>
                     <Button Content="＋ Add game" Command="{Binding AddGameCommand}"/>
                     <Button Content="⟳ Scan now" Style="{StaticResource Primary}" Command="{Binding ScanCommand}" Margin="0"/>
                 </StackPanel>
@@ -402,6 +404,14 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
 
+                <TextBlock Text="Updates" Style="{StaticResource H2}"/>
+                <TextBlock Text="{Binding VersionText}" Style="{StaticResource MutedText}" FontSize="13" Margin="0,4,0,4"/>
+                <CheckBox Content="Check for new versions automatically (once a day)" IsChecked="{Binding CheckForUpdates}"/>
+                <StackPanel Orientation="Horizontal" Margin="0,6,0,22">
+                    <Button Content="Check now" Command="{Binding CheckUpdatesCommand}"/>
+                    <TextBlock Text="{Binding UpdateStatus}" Style="{StaticResource MutedText}" FontSize="13" VerticalAlignment="Center"/>
+                </StackPanel>
+
                 <TextBlock Text="Vault data" Style="{StaticResource H2}"/>
                 <TextBlock Style="{StaticResource MutedText}" FontSize="13" Margin="0,4,0,8"
                            Text="Everything (database, save backups, icons) lives in one folder. Copy it to a USB drive or cloud folder to keep it safe, even across PC reinstalls."/>
@@ -416,6 +426,7 @@
         </Border>
     </Grid>
 </Window>
+
 
 
 

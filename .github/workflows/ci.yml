@@ -40,13 +40,22 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Publish app
-        run: dotnet publish src/AchievementVault.App -c Release -r win-x64 --self-contained false -o publish/AchievementVault
-
-      - name: Zip
         shell: pwsh
-        run: Compress-Archive -Path publish/AchievementVault/* -DestinationPath AchievementVault-${{ github.ref_name }}-win-x64.zip
+        run: |
+          $version = "${{ github.ref_name }}".TrimStart('v')
+          dotnet publish src/AchievementVault.App -c Release -r win-x64 --self-contained false -p:Version=$version -o publish/AchievementVault
+
+      - name: Zip and checksum
+        shell: pwsh
+        run: |
+          $zip = "AchievementVault-${{ github.ref_name }}-win-x64.zip"
+          Compress-Archive -Path publish/AchievementVault/* -DestinationPath $zip
+          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash
+          "$hash  $zip" | Set-Content "$zip.sha256" -NoNewline -Encoding ascii
 
       - uses: softprops/action-gh-release@v2
         with:
-          files: AchievementVault-${{ github.ref_name }}-win-x64.zip
+          files: |
+            AchievementVault-${{ github.ref_name }}-win-x64.zip
+            AchievementVault-${{ github.ref_name }}-win-x64.zip.sha256
           generate_release_notes: true

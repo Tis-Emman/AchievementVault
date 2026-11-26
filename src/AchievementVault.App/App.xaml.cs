@@ -58,6 +58,21 @@ public partial class App : Application
             ToastWindow.Show("WELCOME BACK", g.Name, "Your saves are in the vault. Click to restore them.", g.HeaderImageUrl,
                 () => { ShowWindow(); _vm.ShowBackupsFor(g.Id); }));
 
+        // Updates: first check shortly after startup, then once a day.
+        _vm.ExitRequested += ExitApp;
+        _updateTimer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(20) };
+        _updateTimer.Tick += async (_, _) =>
+        {
+            _updateTimer.Interval = TimeSpan.FromHours(24);
+            await _vm.CheckUpdatesAsync(userInitiated: false);
+            if (_vm.HasUpdate && _vm.AvailableUpdate is { } u && _notifiedUpdate != u.Tag)
+            {
+                _notifiedUpdate = u.Tag;
+                ToastWindow.Show("UPDATE AVAILABLE", $"Achievement Vault {u.Tag}", "Click to open and install it.", null, ShowWindow);
+            }
+        };
+        _updateTimer.Start();
+
         bool minimized = e.Args.Contains("--minimized");
         if (!minimized) ShowWindow();
         // Optional: --game <id> selects a game, --page <Library|Timeline|Settings> opens a page.
@@ -75,6 +90,8 @@ public partial class App : Application
     }
 
     private System.Windows.Threading.DispatcherTimer? _toastTimer;
+    private System.Windows.Threading.DispatcherTimer? _updateTimer;
+    private string? _notifiedUpdate;
     private readonly List<(GameRecord game, int count, AchievementDef? ach)> _pendingToasts = new();
 
     private void QueueToast(GameRecord game, int count, AchievementDef? ach)

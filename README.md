@@ -45,6 +45,10 @@ undocumented, so Valve could change it. Game art comes from the Steam CDN.
 [Releases](../../releases), unzip it anywhere, and run `AchievementVault.exe`. It requires the
 [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0).
 
+**Updates:** the app checks this repository's latest release once a day and shows an *Update* button when a
+newer version exists. The download is verified against the release's SHA-256 checksum, then the app restarts
+into the new version. Your vault data is never touched. You can turn this off in Settings.
+
 **Build from source** (needs the .NET 10 SDK):
 
 ```

@@ -16,6 +16,7 @@ public sealed class VaultSettings
     public List<uint> SteamAccountIds { get; set; } = new();
     public bool ScanEpic { get; set; } = true;
     public bool StartWithWindows { get; set; } = true;
+    public bool CheckForUpdates { get; set; } = true;
     public bool ShowUnlockPopups { get; set; } = true;
     public bool BackupSaves { get; set; } = true;
     public int KeepBackupsPerGame { get; set; } = 200;
