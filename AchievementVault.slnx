@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AchievementVault.App/AchievementVault.App.csproj" />
+    <Project Path="src/AchievementVault.Cli/AchievementVault.Cli.csproj" />
+    <Project Path="src/AchievementVault.Core/AchievementVault.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AchievementVault.Tests/AchievementVault.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build -c Release --no-restore
+
+      - name: Test
+        run: dotnet test -c Release --no-build --verbosity normal
+
+  release:
+    # Push a tag like v1.0.0 to publish a downloadable build on the Releases page.
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build-test
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Publish app
+        run: dotnet publish src/AchievementVault.App -c Release -r win-x64 --self-contained false -o publish/AchievementVault
+
+      - name: Zip
+        shell: pwsh
+        run: Compress-Archive -Path publish/AchievementVault/* -DestinationPath AchievementVault-${{ github.ref_name }}-win-x64.zip
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: AchievementVault-${{ github.ref_name }}-win-x64.zip
+          generate_release_notes: true

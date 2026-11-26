@@ -1,0 +1,31 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>AchievementVault</AssemblyName>
+    <RootNamespace>AchievementVault.App</RootNamespace>
+    <ApplicationIcon>Assets\vault.ico</ApplicationIcon>
+    <Product>Achievement Vault</Product>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\vault.ico" />
+    <Resource Include="Assets\vault.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AchievementVault.Core\AchievementVault.Core.csproj" />
+  </ItemGroup>
+
+</Project>

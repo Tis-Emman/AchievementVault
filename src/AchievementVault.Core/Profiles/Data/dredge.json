@@ -1,0 +1,3144 @@
+{
+ "game": "DREDGE",
+ "generatedFrom": "IDs and rule values only. Run the extractor on your own DREDGE install for English names.",
+ "achievements": {
+  "CATCH_FISH_ROD_1": [
+   {
+    "type": "IntCondition",
+    "key": "rod-fish-caught",
+    "target": 250,
+    "evaluationMode": 0
+   }
+  ],
+  "CATCH_FISH_NET_1": [
+   {
+    "type": "IntCondition",
+    "key": "net-fish-caught",
+    "target": 150,
+    "evaluationMode": 0
+   }
+  ],
+  "CATCH_CRABS_POT_1": [
+   {
+    "type": "IntCondition",
+    "key": "pot-crabs-caught",
+    "target": 100,
+    "evaluationMode": 0
+   }
+  ],
+  "SELL_FISH_VALUE_1": [
+   {
+    "type": "DecimalCondition",
+    "key": "fish-sale-total",
+    "target": 2500.0,
+    "evaluationMode": 0
+   }
+  ],
+  "SELL_TRINKETS_VALUE_1": [
+   {
+    "type": "DecimalCondition",
+    "key": "trinket-sale-total",
+    "target": 1500.0,
+    "evaluationMode": 0
+   }
+  ],
+  "DISCARD_FISH": [
+   {
+    "type": "IntCondition",
+    "key": "fish-discard-count",
+    "target": 25,
+    "evaluationMode": 0
+   }
+  ],
+  "DEPLETE_FISH_SPOTS": [
+   {
+    "type": "IntCondition",
+    "key": "fish-depleted-count",
+    "target": 25,
+    "evaluationMode": 0
+   }
+  ],
+  "CATCH_ALL_REGULAR_FISH": [],
+  "CATCH_ALL_ABERRATIONS": [],
+  "COMPLETE_CHAPTER_1": [
+   {
+    "type": "QuestCompleteCondition",
+    "quests": [
+     "Quest_RelicSub1"
+    ]
+   }
+  ],
+  "COMPLETE_CHAPTER_2": [
+   {
+    "type": "QuestCompleteCondition",
+    "quests": [
+     "Quest_RelicSub2"
+    ]
+   }
+  ],
+  "COMPLETE_CHAPTER_3": [
+   {
+    "type": "QuestCompleteCondition",
+    "quests": [
+     "Quest_RelicSub3"
+    ]
+   }
+  ],
+  "COMPLETE_CHAPTER_4": [
+   {
+    "type": "QuestCompleteCondition",
+    "quests": [
+     "Quest_RelicSub4"
+    ]
+   }
+  ],
+  "COMPLETE_CHAPTER_5": [
+   {
+    "type": "QuestCompleteCondition",
+    "quests": [
+     "Quest_RelicSub5"
+    ]
+   }
+  ],
+  "ENDING": [],
+  "ENDING_ALT": [],
+  "HULL_2": [
+   {
+    "type": "UpgradeOwnedCondition",
+    "upgrades": [
+     "tier-2-hull"
+    ]
+   }
+  ],
+  "HULL_3": [
+   {
+    "type": "UpgradeOwnedCondition",
+    "upgrades": [
+     "tier-3-hull"
+    ]
+   }
+  ],
+  "HULL_4": [
+   {
+    "type": "UpgradeOwnedCondition",
+    "upgrades": [
+     "tier-4-hull"
+    ]
+   }
+  ],
+  "FULL_CARGO": [],
+  "FULL_EQUIPMENT": [],
+  "ABILITY_FOGHORN": [],
+  "ABILITY_SPYGLASS": [
+   {
+    "type": "BoolCondition",
+    "keys": [
+     "spied-coastal",
+     "spied-shallow",
+     "spied-oceanic",
+     "spied-abyssal",
+     "spied-hadal",
+     "spied-mangrove",
+     "spied-volcanic"
+    ],
+    "state": true
+   }
+  ],
+  "ABILITY_BAIT": [],
+  "ABILITY_HASTE": [],
+  "ABILITY_MANIFEST": [],
+  "ABILITY_BANISH": [
+   {
+    "type": "IntCondition",
+    "key": "threats-banished",
+    "target": 10,
+    "evaluationMode": 0
+   }
+  ],
+  "ABILITY_ATROPHY": [],
+  "COMPLETE_ALL_SIDE_QUESTS": [
+   {
+    "type": "QuestCompleteCondition",
+    "quests": [
+     "Quest_APlaceToRest",
+     "Quest_BestBefore",
+     "Quest_Castaway",
+     "Quest_CaughtToOrder",
+     "Quest_Courier",
+     "Quest_Dog",
+     "Quest_Fanatic",
+     "Quest_GrievingFather",
+     "Quest_Hermitage",
+     "Quest_HoodedFigure1",
+     "Quest_HoodedFigure2",
+     "Quest_HoodedFigure3",
+     "Quest_HoodedFigure4",
+     "Quest_Intro",
+     "Quest_PackageDelivery",
+     "Quest_RareFishMain",
+     "Quest_Researcher",
+     "Quest_Soldier",
+     "Quest_StrangeFish",
+     "Quest_Tablets"
+    ]
+   }
+  ],
+  "DISCOVER_ALL_DOCKS": [
+   {
+    "type": "BoolCondition",
+    "keys": [
+     "has-visited-dock-dock.greater-marrow",
+     "has-visited-dock-dock.little-marrow",
+     "has-visited-dock-dock.gale-cliffs",
+     "has-visited-dock-dock.ingfell",
+     "has-visited-dock-dock.old-fort",
+     "has-visited-dock-dock.old-mayor-ds",
+     "has-visited-dock-dock.old-mayor-gc",
+     "has-visited-dock-dock.old-mayor-sb",
+     "has-visited-dock-dock.old-mayor-ts",
+     "has-visited-dock-dock.outcast-isle",
+     "has-visited-dock-dock.pontoon-ds",
+     "has-visited-dock-dock.pontoon-gc",
+     "has-visited-dock-dock.pontoon-sb",
+     "has-visited-dock-dock.pontoon-ts",
+     "has-visited-dock-dock.research-pontoon",
+     "has-visited-dock-dock.soldier-camp",
+     "has-visited-dock-dock.steel-point",
+     "has-visited-dock-dock.ds-temple",
+     "has-visited-dock-dock.ancient-ruins"
+    ],
+    "state": true
+   }
+  ],
+  "SOLVE_ALL_SHRINES": [
+   {
+    "type": "NodeVisitedCondition",
+    "nodeNames": [
+     "CodShrine_Complete",
+     "SharkShrine_Complete",
+     "AberrationShrine_Complete",
+     "CrabShrine_Complete"
+    ]
+   }
+  ],
+  "RESEARCH_RODS": [
+   {
+    "type": "ResearchCompleteCondition",
+    "items": [
+     "rod11",
+     "rod15"
+    ]
+   }
+  ],
+  "RESEARCH_NETS": [
+   {
+    "type": "ResearchCompleteCondition",
+    "items": [
+     "net3",
+     "net4",
+     "net6"
+    ]
+   }
+  ],
+  "RESEARCH_POTS": [
+   {
+    "type": "ResearchCompleteCondition",
+    "items": [
+     "pot7"
+    ]
+   }
+  ],
+  "RESEARCH_ENGINES": [
+   {
+    "type": "ResearchCompleteCondition",
+    "items": [
+     "engine6",
+     "engine8"
+    ]
+   }
+  ],
+  "STAT_FISHING_SPEED": [
+   {
+    "type": "FishingSpeedCondition",
+    "target": 2.0
+   }
+  ],
+  "STAT_ENGINE_SPEED": [
+   {
+    "type": "EngineSpeedCondition",
+    "target": 75.0
+   }
+  ],
+  "STAT_LIGHT_STRENGTH": [
+   {
+    "type": "LightStrengthCondition",
+    "target": 3000.0
+   }
+  ],
+  "INTRODUCTIONS": [
+   {
+    "type": "QuestCompleteCondition",
+    "quests": [
+     "Quest_Intro"
+    ]
+   }
+  ],
+  "ALL_ACHIEVEMENTS": [
+   {
+    "type": "AchievementEarnedCondition",
+    "achievements": [
+     "ABILITY_ATROPHY",
+     "ABILITY_BAIT",
+     "ABILITY_BANISH",
+     "ABILITY_FOGHORN",
+     "ABILITY_HASTE",
+     "ABILITY_MANIFEST",
+     "ABILITY_SPYGLASS",
+     "CATCH_ALL_ABERRATIONS",
+     "CATCH_ALL_REGULAR_FISH",
+     "CATCH_CRABS_POT_1",
+     "CATCH_FISH_NET_1",
+     "CATCH_FISH_ROD_1",
+     "COMPLETE_ALL_SIDE_QUESTS",
+     "COMPLETE_CHAPTER_1",
+     "COMPLETE_CHAPTER_2",
+     "COMPLETE_CHAPTER_3",
+     "COMPLETE_CHAPTER_4",
+     "COMPLETE_CHAPTER_5",
+     "DEPLETE_FISH_SPOTS",
+     "DISCARD_FISH",
+     "DISCOVER_ALL_DOCKS",
+     "ENDING",
+     "ENDING_ALT",
+     "FULL_CARGO",
+     "FULL_EQUIPMENT",
+     "HULL_2",
+     "HULL_3",
+     "HULL_4",
+     "INTRODUCTIONS",
+     "RESEARCH_ENGINES",
+     "RESEARCH_NETS",
+     "RESEARCH_POTS",
+     "RESEARCH_RODS",
+     "SELL_FISH_VALUE_1",
+     "SELL_TRINKETS_VALUE_1",
+     "SOLVE_ALL_SHRINES",
+     "STAT_ENGINE_SPEED",
+     "STAT_FISHING_SPEED",
+     "STAT_LIGHT_STRENGTH"
+    ]
+   }
+  ],
+  "DLC_3_1": [],
+  "DLC_3_2": [],
+  "DLC_3_3": [
+   {
+    "type": "QuestCompleteCondition",
+    "quests": [
+     "Quest_TheNarwhal"
+    ]
+   }
+  ],
+  "DLC_3_4": [
+   {
+    "type": "QuestCompleteCondition",
+    "quests": [
+     "Quest_UnderTheIce"
+    ]
+   }
+  ],
+  "DLC_3_5": [
+   {
+    "type": "QuestCompleteCondition",
+    "quests": [
+     "Quest_TheNarwhal",
+     "Quest_IceCutter",
+     "Quest_Icebreaker",
+     "Quest_HoodedFigure5"
+    ]
+   }
+  ],
+  "DLC_3_6": [
+   {
+    "type": "QuestCompleteCondition",
+    "quests": [
+     "Quest_Icebreaker"
+    ]
+   }
+  ],
+  "DLC_3_7": [],
+  "DLC_3_8": [],
+  "DLC_4_1": [],
+  "DLC_4_2": [],
+  "DLC_4_3": [
+   {
+    "type": "QuestStepCompleteCondition",
+    "questSteps": [
+     "DLC2_Intro_BuildRig"
+    ]
+   }
+  ],
+  "DLC_4_4": [
+   {
+    "type": "QuestCompleteCondition",
+    "quests": [
+     "Quest_DLC2_Main"
+    ]
+   }
+  ],
+  "DLC_4_5": [
+   {
+    "type": "QuestCompleteCondition",
+    "quests": [
+     "Quest_DLC2_Build"
+    ]
+   }
+  ],
+  "DLC_4_6": [
+   {
+    "type": "QuestStepCompleteCondition",
+    "questSteps": [
+     "DLC2_Siphon_Install"
+    ]
+   }
+  ],
+  "DLC_4_7": [
+   {
+    "type": "IntCondition",
+    "key": "canisters-caught",
+    "target": 10,
+    "evaluationMode": 0
+   }
+  ],
+  "DLC_4_8": [
+   {
+    "type": "UpgradeOwnedCondition",
+    "upgrades": [
+     "tier-5-hull"
+    ]
+   }
+  ],
+  "DLC_4_9": [],
+  "DLC_4_10": [
+   {
+    "type": "AbilityOwnedCondition",
+    "abilities": [
+     "lights-advanced",
+     "foghorn-advanced",
+     "spyglass-advanced"
+    ]
+   }
+  ],
+  "DLC_4_11": [],
+  "DLC_4_12": []
+ },
+ "fish": [
+  {
+   "id": "abyssal-gar",
+   "aberration": false,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "abyssal-gar-ab-1",
+   "aberration": true,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "abyssal-gar",
+   "name": ""
+  },
+  {
+   "id": "anchovy",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "anchovy-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "anchovy",
+   "name": ""
+  },
+  {
+   "id": "anglerfish",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "anglerfish-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "anglerfish",
+   "name": ""
+  },
+  {
+   "id": "arapaima",
+   "aberration": false,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "arapaima-ab-1",
+   "aberration": true,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "arapaima",
+   "name": ""
+  },
+  {
+   "id": "aurora-jellyfish",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "aurora-jellyfish-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "aurora-jellyfish",
+   "name": ""
+  },
+  {
+   "id": "barracuda",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "barracuda-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "barracuda",
+   "name": ""
+  },
+  {
+   "id": "barracuda-ab-2",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "barracuda",
+   "name": ""
+  },
+  {
+   "id": "barreleye",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "barreleye-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "barreleye",
+   "name": ""
+  },
+  {
+   "id": "black-grouper",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "black-grouper-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "black-grouper",
+   "name": ""
+  },
+  {
+   "id": "black-grouper-ab-2",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "black-grouper",
+   "name": ""
+  },
+  {
+   "id": "black-sea-bass",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "black-sea-bass-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "black-sea-bass",
+   "name": ""
+  },
+  {
+   "id": "blackfin-tuna",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "blackfin-tuna-ab-1",
+   "name": ""
+  },
+  {
+   "id": "blackfin-tuna-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "blackfin-tuna",
+   "name": ""
+  },
+  {
+   "id": "blackmouth-salmon",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "blackmouth-salmon-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "blackmouth-salmon",
+   "name": ""
+  },
+  {
+   "id": "blacktip-reef-shark",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "blacktip-reef-shark-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "blacktip-reef-shark",
+   "name": ""
+  },
+  {
+   "id": "blue-crab",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "blue-crab-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "blue-crab",
+   "name": ""
+  },
+  {
+   "id": "boreaspis",
+   "aberration": false,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "boreaspis-ab-1",
+   "aberration": true,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "boreaspis",
+   "name": ""
+  },
+  {
+   "id": "bronze-whaler",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "bronze-whaler-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "bronze-whaler",
+   "name": ""
+  },
+  {
+   "id": "catfish",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "catfish-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "catfish",
+   "name": ""
+  },
+  {
+   "id": "char",
+   "aberration": false,
+   "ent": [
+    3
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "char-ab-1",
+   "aberration": true,
+   "ent": [
+    3
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "char",
+   "name": ""
+  },
+  {
+   "id": "cod",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "cod-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "cod",
+   "name": ""
+  },
+  {
+   "id": "cod-ab-2",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "cod",
+   "name": ""
+  },
+  {
+   "id": "cod-ab-3",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "cod",
+   "name": ""
+  },
+  {
+   "id": "coelacanth",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": true,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "coelacanth-ab-1",
+   "aberration": true,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": true,
+   "parent": "coelacanth",
+   "name": ""
+  },
+  {
+   "id": "colossal-squid",
+   "aberration": false,
+   "ent": [
+    3
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "colossal-squid-ab-1",
+   "aberration": true,
+   "ent": [
+    3
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "colossal-squid",
+   "name": ""
+  },
+  {
+   "id": "conger-eel",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "conger-eel-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "conger-eel",
+   "name": ""
+  },
+  {
+   "id": "coral-grouper",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "coral-grouper-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "coral-grouper",
+   "name": ""
+  },
+  {
+   "id": "crab",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "crab-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "crab",
+   "name": ""
+  },
+  {
+   "id": "crown-of-thorns",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "crown-of-thorns-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "crown-of-thorns",
+   "name": ""
+  },
+  {
+   "id": "cusk-eel",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "cusk-eel-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "cusk-eel",
+   "name": ""
+  },
+  {
+   "id": "decorator-crab",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "decorator-crab-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "decorator-crab",
+   "name": ""
+  },
+  {
+   "id": "deep-form-ab-1",
+   "aberration": true,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": true,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "devil-ray",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "devil-ray-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "devil-ray",
+   "name": ""
+  },
+  {
+   "id": "dunkleosteus",
+   "aberration": false,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "dunkleosteus-ab-1",
+   "aberration": true,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "dunkleosteus",
+   "name": ""
+  },
+  {
+   "id": "eagle-shark",
+   "aberration": false,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "eagle-shark-ab-1",
+   "aberration": true,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "eagle-shark",
+   "name": ""
+  },
+  {
+   "id": "eel",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "eel-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "eel",
+   "name": ""
+  },
+  {
+   "id": "eel-ab-2",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "eel",
+   "name": ""
+  },
+  {
+   "id": "fangtooth",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "fangtooth-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "fangtooth",
+   "name": ""
+  },
+  {
+   "id": "fiddler-crab",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "fiddler-crab-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "fiddler-crab",
+   "name": ""
+  },
+  {
+   "id": "firefly-squid",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "firefly-squid-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "firefly-squid",
+   "name": ""
+  },
+  {
+   "id": "flounder",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "flounder-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "flounder",
+   "name": ""
+  },
+  {
+   "id": "flounder-ab-2",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "flounder",
+   "name": ""
+  },
+  {
+   "id": "frilled-shark",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "frilled-shark-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "frilled-shark",
+   "name": ""
+  },
+  {
+   "id": "gar",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "gar-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "gar",
+   "name": ""
+  },
+  {
+   "id": "gar-ab-2",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "gar",
+   "name": ""
+  },
+  {
+   "id": "ghost-shark",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "ghost-shark-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "ghost-shark",
+   "name": ""
+  },
+  {
+   "id": "giant-amphipod",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "giant-amphipod-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "giant-amphipod",
+   "name": ""
+  },
+  {
+   "id": "giant-dragonfish",
+   "aberration": false,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "giant-dragonfish-ab-1",
+   "aberration": true,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "giant-dragonfish",
+   "name": ""
+  },
+  {
+   "id": "giant-mud-crab",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "giant-mud-crab-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "giant-mud-crab",
+   "name": ""
+  },
+  {
+   "id": "glowing-octopus",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "glowing-octopus-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "glowing-octopus",
+   "name": ""
+  },
+  {
+   "id": "goblin-shark",
+   "aberration": false,
+   "ent": [
+    3
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "goblin-shark-ab-1",
+   "aberration": true,
+   "ent": [
+    3
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "goblin-shark",
+   "name": ""
+  },
+  {
+   "id": "goliath-tigerfish",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": true,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "goliath-tigerfish-ab-1",
+   "aberration": true,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": true,
+   "parent": "goliath-tigerfish",
+   "name": ""
+  },
+  {
+   "id": "grey-mullet",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "grey-mullet-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "grey-mullet",
+   "name": ""
+  },
+  {
+   "id": "grey-mullet-ab-2",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "grey-mullet",
+   "name": ""
+  },
+  {
+   "id": "gulper-eel",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": true,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "gulper-eel-ab-1",
+   "aberration": true,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": true,
+   "parent": "gulper-eel",
+   "name": ""
+  },
+  {
+   "id": "hammerhead-shark",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "hammerhead-shark-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "hammerhead-shark",
+   "name": ""
+  },
+  {
+   "id": "horseshoe-crab",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "horseshoe-crab-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "horseshoe-crab",
+   "name": ""
+  },
+  {
+   "id": "icefish",
+   "aberration": false,
+   "ent": [
+    3
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "icefish-ab-1",
+   "aberration": true,
+   "ent": [
+    3
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "icefish",
+   "name": ""
+  },
+  {
+   "id": "icefish-ab-2",
+   "aberration": true,
+   "ent": [
+    3
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "icefish",
+   "name": ""
+  },
+  {
+   "id": "icefish-ab-3",
+   "aberration": true,
+   "ent": [
+    3
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "icefish",
+   "name": ""
+  },
+  {
+   "id": "kerygmachela",
+   "aberration": false,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "kerygmachela-ab-1",
+   "aberration": true,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "kerygmachela",
+   "name": ""
+  },
+  {
+   "id": "king-crab",
+   "aberration": false,
+   "ent": [
+    3
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "king-crab-ab-1",
+   "aberration": true,
+   "ent": [
+    3
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "king-crab",
+   "name": ""
+  },
+  {
+   "id": "lancetfish",
+   "aberration": false,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "lancetfish-ab-1",
+   "aberration": true,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "lancetfish",
+   "name": ""
+  },
+  {
+   "id": "lizardfish",
+   "aberration": false,
+   "ent": [
+    3
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "lizardfish-ab-1",
+   "aberration": true,
+   "ent": [
+    3
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "lizardfish",
+   "name": ""
+  },
+  {
+   "id": "longfin-eel",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "longfin-eel-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "longfin-eel",
+   "name": ""
+  },
+  {
+   "id": "mackerel",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "mackerel-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "mackerel",
+   "name": ""
+  },
+  {
+   "id": "mackerel-ab-2",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "mackerel",
+   "name": ""
+  },
+  {
+   "id": "mackerel-ab-3",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "mackerel",
+   "name": ""
+  },
+  {
+   "id": "mahi-mahi",
+   "aberration": false,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "mahi-mahi-ab-1",
+   "aberration": true,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "mahi-mahi",
+   "name": ""
+  },
+  {
+   "id": "moonfish",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "moonfish-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "moonfish",
+   "name": ""
+  },
+  {
+   "id": "moonfish-ab-2",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "moonfish",
+   "name": ""
+  },
+  {
+   "id": "nautilus",
+   "aberration": false,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "nautilus-ab-1",
+   "aberration": true,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "nautilus",
+   "name": ""
+  },
+  {
+   "id": "nipponites",
+   "aberration": false,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "nipponites-ab-1",
+   "aberration": true,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "nipponites",
+   "name": ""
+  },
+  {
+   "id": "oarfish",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": true,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "oarfish-ab-1",
+   "aberration": true,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": true,
+   "parent": "oarfish",
+   "name": ""
+  },
+  {
+   "id": "oceanic-perch",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "oceanic-perch-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "oceanic-perch",
+   "name": ""
+  },
+  {
+   "id": "opabinia",
+   "aberration": false,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "opabinia-ab-1",
+   "aberration": true,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "opabinia",
+   "name": ""
+  },
+  {
+   "id": "osteostracan",
+   "aberration": false,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "osteostracan-ab-1",
+   "aberration": true,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "osteostracan",
+   "name": ""
+  },
+  {
+   "id": "paddlefish",
+   "aberration": false,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "paddlefish-ab-1",
+   "aberration": true,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "paddlefish",
+   "name": ""
+  },
+  {
+   "id": "pale-skate",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "pale-skate-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "pale-skate",
+   "name": ""
+  },
+  {
+   "id": "rattail",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "rattail-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "rattail",
+   "name": ""
+  },
+  {
+   "id": "red-snapper",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "red-snapper-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "red-snapper",
+   "name": ""
+  },
+  {
+   "id": "red-snapper-ab-2",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "red-snapper",
+   "name": ""
+  },
+  {
+   "id": "rock-crab",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "rock-crab-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "rock-crab",
+   "name": ""
+  },
+  {
+   "id": "sailfish",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "sailfish-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "sailfish",
+   "name": ""
+  },
+  {
+   "id": "sailfish-ab-2",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "sailfish",
+   "name": ""
+  },
+  {
+   "id": "sawfish",
+   "aberration": false,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "sawfish-ab-1",
+   "aberration": true,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "sawfish",
+   "name": ""
+  },
+  {
+   "id": "scarlet-prawn",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "scarlet-prawn-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "scarlet-prawn",
+   "name": ""
+  },
+  {
+   "id": "sea-cucumber",
+   "aberration": false,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "sea-cucumber-ab-1",
+   "aberration": true,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "sea-cucumber",
+   "name": ""
+  },
+  {
+   "id": "sea-scorpion",
+   "aberration": false,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "sea-scorpion-ab-1",
+   "aberration": true,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "sea-scorpion",
+   "name": ""
+  },
+  {
+   "id": "sea-slug",
+   "aberration": false,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "sea-slug-ab-1",
+   "aberration": true,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "sea-slug",
+   "name": ""
+  },
+  {
+   "id": "sea-stars",
+   "aberration": false,
+   "ent": [
+    3
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "sea-stars-ab-1",
+   "aberration": true,
+   "ent": [
+    3
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "sea-stars",
+   "name": ""
+  },
+  {
+   "id": "searobin",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "searobin-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "searobin",
+   "name": ""
+  },
+  {
+   "id": "sergeant-fish",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "sergeant-fish-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "sergeant-fish",
+   "name": ""
+  },
+  {
+   "id": "sleeper-shark",
+   "aberration": false,
+   "ent": [
+    3
+   ],
+   "hiddenUntilCaught": true,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "sleeper-shark-ab-1",
+   "aberration": true,
+   "ent": [
+    3,
+    4
+   ],
+   "hiddenUntilCaught": true,
+   "parent": "sleeper-shark",
+   "name": ""
+  },
+  {
+   "id": "snailfish",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "snailfish-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "snailfish",
+   "name": ""
+  },
+  {
+   "id": "snailfish-ab-2",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "snailfish",
+   "name": ""
+  },
+  {
+   "id": "snake-mackerel",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "snake-mackerel-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "snake-mackerel",
+   "name": ""
+  },
+  {
+   "id": "snake-mackerel-ab-2",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "snake-mackerel",
+   "name": ""
+  },
+  {
+   "id": "sollasina",
+   "aberration": false,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "sollasina-ab-1",
+   "aberration": true,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "sollasina",
+   "name": ""
+  },
+  {
+   "id": "spider-crab",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "spider-crab-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "spider-crab",
+   "name": ""
+  },
+  {
+   "id": "spiny-lobster",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "spiny-lobster-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "spiny-lobster",
+   "name": ""
+  },
+  {
+   "id": "squat-lobster",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "squat-lobster-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "squat-lobster",
+   "name": ""
+  },
+  {
+   "id": "squid",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "squid-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "squid",
+   "name": ""
+  },
+  {
+   "id": "squid-ab-2",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "squid",
+   "name": ""
+  },
+  {
+   "id": "stargazer",
+   "aberration": false,
+   "ent": [
+    3
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "stargazer-ab-1",
+   "aberration": true,
+   "ent": [
+    3
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "stargazer",
+   "name": ""
+  },
+  {
+   "id": "stingray",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "stingray-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "stingray",
+   "name": ""
+  },
+  {
+   "id": "stonefish",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "stonefish-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "stonefish",
+   "name": ""
+  },
+  {
+   "id": "stonefish-ab-2",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "stonefish",
+   "name": ""
+  },
+  {
+   "id": "stoplight-loosejaw",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "stoplight-loosejaw-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "stoplight-loosejaw",
+   "name": ""
+  },
+  {
+   "id": "sturgeon",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "sturgeon-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "sturgeon",
+   "name": ""
+  },
+  {
+   "id": "sunfish",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "sunfish-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "sunfish",
+   "name": ""
+  },
+  {
+   "id": "sunfish-ab-2",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "sunfish",
+   "name": ""
+  },
+  {
+   "id": "swordfish",
+   "aberration": false,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "swordfish-ab-1",
+   "aberration": true,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "swordfish",
+   "name": ""
+  },
+  {
+   "id": "tarpon",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "tarpon-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "tarpon",
+   "name": ""
+  },
+  {
+   "id": "tiger-mackerel",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "tiger-mackerel-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "tiger-mackerel",
+   "name": ""
+  },
+  {
+   "id": "tiger-mackerel-ab-2",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "tiger-mackerel",
+   "name": ""
+  },
+  {
+   "id": "toothfish",
+   "aberration": false,
+   "ent": [
+    3
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "toothfish-ab-1",
+   "aberration": true,
+   "ent": [
+    3
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "toothfish",
+   "name": ""
+  },
+  {
+   "id": "trilobite",
+   "aberration": false,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "trilobite-ab-1",
+   "aberration": true,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "trilobite",
+   "name": ""
+  },
+  {
+   "id": "tripod-spiderfish",
+   "aberration": false,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "tripod-spiderfish-ab-1",
+   "aberration": true,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "tripod-spiderfish",
+   "name": ""
+  },
+  {
+   "id": "tullimonstrum",
+   "aberration": false,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "tullimonstrum-ab-1",
+   "aberration": true,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "tullimonstrum",
+   "name": ""
+  },
+  {
+   "id": "vetulicolia",
+   "aberration": false,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "vetulicolia-ab-1",
+   "aberration": true,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "vetulicolia",
+   "name": ""
+  },
+  {
+   "id": "viperfish",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "viperfish-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "viperfish",
+   "name": ""
+  },
+  {
+   "id": "viperfish-ab-2",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "viperfish",
+   "name": ""
+  },
+  {
+   "id": "volcano-snail",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "volcano-snail-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "volcano-snail",
+   "name": ""
+  },
+  {
+   "id": "wolffish",
+   "aberration": false,
+   "ent": [
+    3
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "wolffish-ab-1",
+   "aberration": true,
+   "ent": [
+    3
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "wolffish",
+   "name": ""
+  },
+  {
+   "id": "wreckfish",
+   "aberration": false,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "wreckfish-ab-1",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "wreckfish",
+   "name": ""
+  },
+  {
+   "id": "wreckfish-ab-2",
+   "aberration": true,
+   "ent": [
+    0
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "wreckfish",
+   "name": ""
+  },
+  {
+   "id": "xiphactinus",
+   "aberration": false,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": null,
+   "name": ""
+  },
+  {
+   "id": "xiphactinus-ab-1",
+   "aberration": true,
+   "ent": [
+    4
+   ],
+   "hiddenUntilCaught": false,
+   "parent": "xiphactinus",
+   "name": ""
+  }
+ ],
+ "equipment": {
+  "gadget-5": {
+   "sub": 2048,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0
+  },
+  "net8": {
+   "sub": 512,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0
+  },
+  "rod1": {
+   "sub": 4,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0.3499999940395355
+  },
+  "rod21": {
+   "sub": 4,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0.4000000059604645
+  },
+  "pot8": {
+   "sub": 256,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0
+  },
+  "tir-pot1": {
+   "sub": 256,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0
+  },
+  "light4": {
+   "sub": 128,
+   "speed": 0,
+   "lumens": 2100.0,
+   "fishing": 0
+  },
+  "light2": {
+   "sub": 128,
+   "speed": 0,
+   "lumens": 750.0,
+   "fishing": 0
+  },
+  "net6": {
+   "sub": 512,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0
+  },
+  "engine10": {
+   "sub": 2,
+   "speed": 7.0,
+   "lumens": 0,
+   "fishing": 0
+  },
+  "rod17": {
+   "sub": 4,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 3.0
+  },
+  "engine8": {
+   "sub": 2,
+   "speed": 64.0,
+   "lumens": 0,
+   "fishing": 0
+  },
+  "pot4": {
+   "sub": 256,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0
+  },
+  "net3": {
+   "sub": 512,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0
+  },
+  "rod18": {
+   "sub": 4,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0.10000000149011612
+  },
+  "engine5": {
+   "sub": 2,
+   "speed": 35.0,
+   "lumens": 0,
+   "fishing": 0
+  },
+  "pot3": {
+   "sub": 256,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0
+  },
+  "rod8": {
+   "sub": 4,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0.5
+  },
+  "net2": {
+   "sub": 512,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0
+  },
+  "rod5": {
+   "sub": 4,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0.10000000149011612
+  },
+  "tir-rod4": {
+   "sub": 4,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0.75
+  },
+  "gadget-6": {
+   "sub": 2048,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0
+  },
+  "tir-net1": {
+   "sub": 512,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0
+  },
+  "rod6": {
+   "sub": 4,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0.3499999940395355
+  },
+  "engine3": {
+   "sub": 2,
+   "speed": 15.0,
+   "lumens": 0,
+   "fishing": 0
+  },
+  "engine9": {
+   "sub": 2,
+   "speed": 18.0,
+   "lumens": 0,
+   "fishing": 0
+  },
+  "gadget-1": {
+   "sub": 2048,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0
+  },
+  "net7": {
+   "sub": 512,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0
+  },
+  "gadget-4": {
+   "sub": 2048,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0
+  },
+  "light5": {
+   "sub": 128,
+   "speed": 0,
+   "lumens": 3000.0,
+   "fishing": 0
+  },
+  "rod23": {
+   "sub": 4,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0.30000001192092896
+  },
+  "gadget-2": {
+   "sub": 2048,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0
+  },
+  "tir-net2": {
+   "sub": 512,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0
+  },
+  "pot2": {
+   "sub": 256,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0
+  },
+  "tir-rod1": {
+   "sub": 4,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 1.0
+  },
+  "rod20": {
+   "sub": 4,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0.0
+  },
+  "pot6": {
+   "sub": 256,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0
+  },
+  "net5": {
+   "sub": 512,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0
+  },
+  "engine4": {
+   "sub": 2,
+   "speed": 25.0,
+   "lumens": 0,
+   "fishing": 0
+  },
+  "rod19": {
+   "sub": 4,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0.05000000074505806
+  },
+  "rod15": {
+   "sub": 4,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 1.2000000476837158
+  },
+  "tir-rod3": {
+   "sub": 4,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0.8999999761581421
+  },
+  "rod4": {
+   "sub": 4,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0.44999998807907104
+  },
+  "tir-rod2": {
+   "sub": 4,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0.699999988079071
+  },
+  "rod16": {
+   "sub": 4,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0.25
+  },
+  "engine2": {
+   "sub": 2,
+   "speed": 10.0,
+   "lumens": 0,
+   "fishing": 0
+  },
+  "pot1": {
+   "sub": 256,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0
+  },
+  "rod3": {
+   "sub": 4,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0.5
+  },
+  "engine6": {
+   "sub": 2,
+   "speed": 9.0,
+   "lumens": 0,
+   "fishing": 0
+  },
+  "gadget-3": {
+   "sub": 2048,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0
+  },
+  "pot7": {
+   "sub": 256,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0
+  },
+  "rod2": {
+   "sub": 4,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0.4000000059604645
+  },
+  "rod13": {
+   "sub": 4,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0.5
+  },
+  "rod12": {
+   "sub": 4,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0.5
+  },
+  "pot5": {
+   "sub": 256,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0
+  },
+  "rod11": {
+   "sub": 4,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0.75
+  },
+  "light3": {
+   "sub": 128,
+   "speed": 0,
+   "lumens": 1800.0,
+   "fishing": 0
+  },
+  "rod14": {
+   "sub": 4,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0.75
+  },
+  "net1": {
+   "sub": 512,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0
+  },
+  "dredge1": {
+   "sub": 1024,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0
+  },
+  "rod22": {
+   "sub": 4,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0.15000000596046448
+  },
+  "light1": {
+   "sub": 128,
+   "speed": 0,
+   "lumens": 500.0,
+   "fishing": 0
+  },
+  "engine7": {
+   "sub": 2,
+   "speed": 50.0,
+   "lumens": 0,
+   "fishing": 0
+  },
+  "net4": {
+   "sub": 512,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0
+  },
+  "light6": {
+   "sub": 128,
+   "speed": 0,
+   "lumens": 3500.0,
+   "fishing": 0
+  },
+  "tir-rod5": {
+   "sub": 4,
+   "speed": 0,
+   "lumens": 0,
+   "fishing": 0.75
+  },
+  "engine1": {
+   "sub": 2,
+   "speed": 14.0,
+   "lumens": 0,
+   "fishing": 0
+  }
+ },
+ "questNames": {},
+ "researchNames": {}
+}

@@ -1,0 +1,423 @@
+﻿<Window x:Class="AchievementVault.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:AchievementVault.App"
+        Title="Achievement Vault" Width="1280" Height="820" MinWidth="980" MinHeight="600"
+        Background="{StaticResource Bg}" Icon="pack://application:,,,/Assets/vault.ico"
+        WindowStartupLocation="CenterScreen" FontFamily="{StaticResource UiFont}">
+    <Window.Resources>
+        <local:CachedImageConverter x:Key="Img"/>
+        <local:BoolToVisibility x:Key="Vis"/>
+        <local:BoolToVisibility x:Key="NotVis" Invert="True"/>
+        <local:UnlockedOpacity x:Key="Dim"/>
+
+        <!-- One row in the achievements list -->
+        <DataTemplate x:Key="AchievementTemplate" DataType="{x:Type local:AchievementItemVm}">
+            <Border Background="{StaticResource Card}" CornerRadius="10" Padding="12" Margin="0,0,0,8">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="64"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Width="64" Height="64" CornerRadius="8" Background="{StaticResource Line}" ClipToBounds="True" VerticalAlignment="Top"
+                            Opacity="{Binding IsUnlocked, Converter={StaticResource Dim}}">
+                        <Image Source="{Binding IconUrl, Converter={StaticResource Img}, ConverterParameter=128}" Stretch="UniformToFill"/>
+                    </Border>
+
+                    <StackPanel Grid.Column="1" Margin="14,0,12,0" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                            <Border Style="{StaticResource Badge}" Margin="10,0,0,0" Visibility="{Binding IsRare, Converter={StaticResource Vis}}" Background="#3A2F14">
+                                <TextBlock Text="RARE" FontSize="10" FontWeight="Bold" Foreground="{StaticResource Gold}"/>
+                            </Border>
+                            <TextBlock Text="{Binding RarityText}" Style="{StaticResource MutedText}" Margin="8,2,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding DescriptionText}" Style="{StaticResource MutedText}" FontSize="13" Margin="0,3,0,0" Cursor="Hand">
+                            <TextBlock.InputBindings>
+                                <MouseBinding MouseAction="LeftClick" Command="{Binding RevealCommand}"/>
+                            </TextBlock.InputBindings>
+                        </TextBlock>
+                        <Grid Margin="0,8,0,0" Visibility="{Binding HasProgress, Converter={StaticResource Vis}}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" MaxWidth="360"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <ProgressBar Value="{Binding ProgressValue, Mode=OneWay}" Maximum="100" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="1" Text="{Binding ProgressText}" Style="{StaticResource MutedText}" Margin="10,0,0,0"/>
+                        </Grid>
+                        <TextBlock Text="{Binding DetailText}" Style="{StaticResource MutedText}" FontSize="11.5" Margin="0,6,0,0"
+                                   Visibility="{Binding HasDetail, Converter={StaticResource Vis}}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" MinWidth="150">
+                        <StackPanel Visibility="{Binding IsUnlocked, Converter={StaticResource Vis}}" HorizontalAlignment="Right">
+                            <TextBlock Text="✔ Unlocked" Foreground="{StaticResource Green}" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                            <TextBlock Text="{Binding UnlockText}" Style="{StaticResource MutedText}" HorizontalAlignment="Right"/>
+                            <TextBlock Text="{Binding SourceText}" Style="{StaticResource MutedText}" FontSize="11" HorizontalAlignment="Right"/>
+                        </StackPanel>
+                        <Button Margin="0,6,0,0" HorizontalAlignment="Right" Command="{Binding ToggleCommand}"
+                                Visibility="{Binding ShowTick, Converter={StaticResource Vis}}">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                    <Setter Property="Content" Value="Mark as earned"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsUnlocked}" Value="True">
+                                            <Setter Property="Content" Value="Undo"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="30"/>
+        </Grid.RowDefinitions>
+
+        <!-- ============ Top bar ============ -->
+        <Border Background="{StaticResource Panel}" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1">
+            <Grid Margin="18,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Image Source="pack://application:,,,/Assets/vault.png" Width="28" Height="28"/>
+                    <TextBlock Text="Achievement Vault" FontSize="17" FontWeight="SemiBold" Margin="10,0,28,0" VerticalAlignment="Center"/>
+                    <RadioButton Style="{StaticResource NavTab}" Content="Library" IsChecked="{Binding IsLibrary}" GroupName="nav"/>
+                    <RadioButton Style="{StaticResource NavTab}" Content="Timeline" IsChecked="{Binding IsTimeline}" GroupName="nav"/>
+                    <RadioButton Style="{StaticResource NavTab}" Content="Settings" IsChecked="{Binding IsSettings}" GroupName="nav"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Button Content="＋ Add game" Command="{Binding AddGameCommand}"/>
+                    <Button Content="⟳ Scan now" Style="{StaticResource Primary}" Command="{Binding ScanCommand}" Margin="0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ============ Library ============ -->
+        <Grid Grid.Row="1" Visibility="{Binding IsLibrary, Converter={StaticResource Vis}}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="310"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Game list -->
+            <Border Background="{StaticResource Panel}" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0">
+                <DockPanel Margin="12,14,8,10">
+                    <Grid DockPanel.Dock="Top" Margin="0,0,4,8">
+                        <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"/>
+                        <TextBlock Text="Search games…" Style="{StaticResource MutedText}" Margin="11,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"
+                                   Visibility="{Binding SearchText, Converter={StaticResource NotVis}}"/>
+                    </Grid>
+                    <CheckBox DockPanel.Dock="Top" Content="Installed games only" IsChecked="{Binding InstalledOnly}" Margin="2,0,0,8" FontSize="12"/>
+                    <ListBox Style="{StaticResource GameList}" ItemContainerStyle="{StaticResource GameListItem}"
+                             ItemsSource="{Binding Games}" SelectedItem="{Binding SelectedGame}"
+                             VirtualizingPanel.IsVirtualizing="True">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate DataType="{x:Type local:GameItemVm}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="86"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Width="86" Height="40" CornerRadius="5" Background="{StaticResource Line}" ClipToBounds="True" VerticalAlignment="Center">
+                                        <Grid>
+                                            <TextBlock Text="🎮" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource Muted}"/>
+                                            <Image Source="{Binding HeaderUrl, Converter={StaticResource Img}, ConverterParameter=180}" Stretch="UniformToFill"/>
+                                        </Grid>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                        <ProgressBar Value="{Binding Percent, Mode=OneWay}" Maximum="100" Height="4" Margin="0,5,0,4"/>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding CountText}" Style="{StaticResource MutedText}" FontSize="11"/>
+                                            <TextBlock Text=" · not installed" Style="{StaticResource MutedText}" FontSize="11"
+                                                       Visibility="{Binding Installed, Converter={StaticResource NotVis}}"/>
+                                            <TextBlock Text=" · ★ complete" Foreground="{StaticResource Gold}" FontSize="11"
+                                                       Visibility="{Binding IsComplete, Converter={StaticResource Vis}}"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+
+            <!-- Empty state -->
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="420"
+                        Visibility="{Binding HasSelection, Converter={StaticResource NotVis}}">
+                <Image Source="pack://application:,,,/Assets/vault.png" Width="72" Opacity="0.8"/>
+                <TextBlock Text="Your vault is empty" Style="{StaticResource H2}" HorizontalAlignment="Center" Margin="0,14,0,6"/>
+                <TextBlock Style="{StaticResource MutedText}" TextAlignment="Center" FontSize="13"
+                           Text="Click “Scan now” to find installed games and achievement history on this PC, or “Add game” to pick a game's .exe yourself."/>
+            </StackPanel>
+
+            <!-- Game detail -->
+            <DockPanel Grid.Column="1" Visibility="{Binding HasSelection, Converter={StaticResource Vis}}">
+                <!-- Banner -->
+                <Grid DockPanel.Dock="Top" Height="190">
+                    <Image Source="{Binding SelectedGame.HeaderUrl, Converter={StaticResource Img}}" Stretch="UniformToFill" Opacity="0.55"/>
+                    <Rectangle>
+                        <Rectangle.Fill>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Color="#2011141B" Offset="0"/>
+                                <GradientStop Color="#FF11141B" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Rectangle.Fill>
+                    </Rectangle>
+                    <StackPanel VerticalAlignment="Bottom" Margin="28,0,28,14">
+                        <TextBlock Text="{Binding SelectedGame.Name}" Style="{StaticResource H1}" FontSize="30"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                            <Border Style="{StaticResource Badge}"><TextBlock Text="{Binding SelectedGame.StatusText}" FontSize="11"/></Border>
+                            <Border Style="{StaticResource Badge}"><TextBlock Text="{Binding SelectedGame.Game.Source}" FontSize="11"/></Border>
+                            <Border Style="{StaticResource Badge}" Background="#3A2F14" Visibility="{Binding SelectedGame.HasDecoder, Converter={StaticResource Vis}}">
+                                <TextBlock Text="SAVE DECODER" FontSize="11" FontWeight="Bold" Foreground="{StaticResource Gold}"/>
+                            </Border>
+                            <TextBlock Text="{Binding SelectedGame.LastPlayedText}" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="4,0,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,28,14">
+                        <TextBlock HorizontalAlignment="Right" FontSize="30" FontWeight="SemiBold" Foreground="{StaticResource Gold}">
+                            <Run Text="{Binding SelectedGame.Percent, Mode=OneWay, StringFormat={}{0:0}}"/><Run Text="%" FontSize="18"/>
+                        </TextBlock>
+                        <TextBlock Text="{Binding SelectedGame.CountText}" Style="{StaticResource MutedText}" HorizontalAlignment="Right"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Sub-navigation -->
+                <Grid DockPanel.Dock="Top" Margin="28,4,28,10">
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton Style="{StaticResource NavTab}" Content="Achievements" GroupName="detail" IsChecked="{Binding IsAchTab}" x:Name="TabAch"/>
+                        <RadioButton Style="{StaticResource NavTab}" Content="Save backups" GroupName="detail" IsChecked="{Binding IsSavesTab}" x:Name="TabSaves"/>
+                        <RadioButton Style="{StaticResource NavTab}" Content="Details" GroupName="detail" IsChecked="{Binding IsInfoTab}" x:Name="TabInfo"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                                Visibility="{Binding IsChecked, ElementName=TabAch, Converter={StaticResource Vis}}">
+                        <RadioButton Style="{StaticResource NavTab}" Content="All" GroupName="filter" IsChecked="{Binding FilterAll}"/>
+                        <RadioButton Style="{StaticResource NavTab}" Content="Unlocked" GroupName="filter" IsChecked="{Binding FilterUnlocked}"/>
+                        <RadioButton Style="{StaticResource NavTab}" Content="Locked" GroupName="filter" IsChecked="{Binding FilterLocked}"/>
+                    </StackPanel>
+                </Grid>
+
+                <Grid>
+                    <!-- Achievements -->
+                    <ListBox ItemsSource="{Binding Achievements}" ItemTemplate="{StaticResource AchievementTemplate}"
+                             Background="Transparent" BorderThickness="0" Padding="22,0,22,10"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.ScrollUnit="Pixel"
+                             Visibility="{Binding IsChecked, ElementName=TabAch, Converter={StaticResource Vis}}">
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ListBoxItem"><ContentPresenter/></ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                    </ListBox>
+
+                    <!-- Save backups -->
+                    <DockPanel Margin="28,0,28,10" Visibility="{Binding IsChecked, ElementName=TabSaves, Converter={StaticResource Vis}}">
+                        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+                            <TextBlock Text="{Binding BackupSummary}" Style="{StaticResource MutedText}" FontSize="13"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                <Button Content="Back up now" Command="{Binding BackupNowCommand}"/>
+                                <Button Content="Open save folder" Command="{Binding OpenSaveFolderCommand}"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <ItemsControl ItemsSource="{Binding Backups}">
+                            <ItemsControl.Template>
+                                <ControlTemplate><ScrollViewer VerticalScrollBarVisibility="Auto"><ItemsPresenter/></ScrollViewer></ControlTemplate>
+                            </ItemsControl.Template>
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate><VirtualizingStackPanel/></ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type local:BackupItemVm}">
+                                    <Border Background="{StaticResource Card}" CornerRadius="8" Padding="12,10" Margin="0,0,0,6">
+                                        <Grid>
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding When}" FontWeight="SemiBold"/>
+                                                <TextBlock Style="{StaticResource MutedText}">
+                                                    <Run Text="{Binding Size, Mode=OneWay}"/>
+                                                    <Run Text="{Binding Note, Mode=OneWay, StringFormat={} · {0}}"/>
+                                                </TextBlock>
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                <Button Content="Open" Command="{Binding DataContext.OpenBackupCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}"/>
+                                                <Button Content="Restore" Margin="0" Command="{Binding DataContext.RestoreBackupCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </DockPanel>
+
+                    <!-- Details -->
+                    <ScrollViewer Margin="28,0,28,10" VerticalScrollBarVisibility="Auto"
+                                  Visibility="{Binding IsChecked, ElementName=TabInfo, Converter={StaticResource Vis}}">
+                        <StackPanel MaxWidth="760" HorizontalAlignment="Left">
+                            <TextBlock Text="How achievements are tracked" Style="{StaticResource H2}"/>
+                            <TextBlock Text="{Binding DecoderText}" Style="{StaticResource MutedText}" FontSize="13" Margin="0,4,0,18"/>
+
+                            <TextBlock Text="Save location" Style="{StaticResource H2}"/>
+                            <TextBlock Text="{Binding SavePathsText}" Style="{StaticResource MutedText}" FontSize="13" Margin="0,4,0,18" TextWrapping="Wrap"/>
+
+                            <TextBlock Text="Install folder" Style="{StaticResource H2}"/>
+                            <TextBlock Text="{Binding SelectedGame.Game.InstallPath, TargetNullValue='Not found on this PC'}" Style="{StaticResource MutedText}" FontSize="13" Margin="0,4,0,6"/>
+                            <Button Content="Open install folder" Command="{Binding OpenInstallFolderCommand}" HorizontalAlignment="Left" Margin="0,0,0,18"/>
+
+                            <TextBlock Text="Achievement list" Style="{StaticResource H2}"/>
+                            <TextBlock Style="{StaticResource MutedText}" FontSize="13" Margin="0,4,0,8"
+                                       Text="Names, icons and descriptions come from Steam's public achievement data. If the wrong game was matched, enter the correct Steam App ID (the number in the game's store.steampowered.com/app/… link)."/>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,18">
+                                <TextBox Width="140" Text="{Binding SteamAppIdText, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,8,0"/>
+                                <Button Content="Reload achievement list" Command="{Binding RefreshListCommand}"/>
+                            </StackPanel>
+
+                            <TextBlock Text="Library" Style="{StaticResource H2}"/>
+                            <TextBlock Style="{StaticResource MutedText}" FontSize="13" Margin="0,4,0,8" Text="Hiding a game only removes it from the list. Its history stays in the vault."/>
+                            <Button Content="Hide from library" Command="{Binding HideGameCommand}" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </DockPanel>
+        </Grid>
+
+        <!-- ============ Timeline ============ -->
+        <DockPanel Grid.Row="1" Visibility="{Binding IsTimeline, Converter={StaticResource Vis}}" Margin="28,20,28,0">
+            <ItemsControl DockPanel.Dock="Top" ItemsSource="{Binding Stats}" Margin="0,0,0,16">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="{x:Type local:StatTile}">
+                        <Border Background="{StaticResource Card}" CornerRadius="10" Padding="16,12" Margin="0,0,10,0">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Value}" FontSize="26" FontWeight="SemiBold" Foreground="{StaticResource Gold}"/>
+                                <TextBlock Text="{Binding Label}" Style="{StaticResource MutedText}"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <ScrollViewer x:Name="TimelineScroll" VerticalScrollBarVisibility="Auto">
+                <ItemsControl ItemsSource="{Binding Timeline}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type local:TimelineGroupVm}">
+                            <StackPanel Margin="0,0,0,14">
+                                <TextBlock Text="{Binding Day}" Style="{StaticResource H2}" Margin="0,0,0,8"/>
+                                <ItemsControl ItemsSource="{Binding Items}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate DataType="{x:Type local:TimelineItemVm}">
+                                            <Border Background="{StaticResource Card}" CornerRadius="8" Padding="10" Margin="0,0,0,6">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="44"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <Border Width="44" Height="44" CornerRadius="6" Background="{StaticResource Line}" ClipToBounds="True">
+                                                        <Image Source="{Binding IconUrl, Converter={StaticResource Img}, ConverterParameter=96}" Stretch="UniformToFill"/>
+                                                    </Border>
+                                                    <StackPanel Grid.Column="1" Margin="12,0" VerticalAlignment="Center">
+                                                        <TextBlock FontWeight="SemiBold" TextTrimming="CharacterEllipsis">
+                                                            <Run Text="{Binding Name, Mode=OneWay}"/>
+                                                            <Run Text="{Binding GameName, Mode=OneWay, StringFormat={} · {0}}" Foreground="{StaticResource Muted}" FontWeight="Normal"/>
+                                                        </TextBlock>
+                                                        <TextBlock Text="{Binding Description}" Style="{StaticResource MutedText}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                                                    </StackPanel>
+                                                    <TextBlock Grid.Column="2" Text="{Binding TimeText}" Style="{StaticResource MutedText}" VerticalAlignment="Center"/>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </DockPanel>
+
+        <!-- ============ Settings ============ -->
+        <ScrollViewer Grid.Row="1" Visibility="{Binding IsSettings, Converter={StaticResource Vis}}" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="28,20" MaxWidth="760" HorizontalAlignment="Left">
+                <TextBlock Text="General" Style="{StaticResource H2}"/>
+                <CheckBox Content="Start with Windows (runs quietly in the tray)" IsChecked="{Binding StartWithWindows}" Margin="0,8,0,4"/>
+                <CheckBox Content="Show a pop-up when an achievement unlocks" IsChecked="{Binding ShowPopups}"/>
+                <CheckBox Content="Back up save files automatically whenever a game saves" IsChecked="{Binding BackupSaves}"/>
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                    <TextBlock Text="Keep the newest" VerticalAlignment="Center"/>
+                    <TextBox Width="70" Margin="8,0" Text="{Binding KeepBackups}"/>
+                    <TextBlock Text="backups per game (plus one per day for older ones)" VerticalAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                    <TextBlock Text="Use at most" VerticalAlignment="Center"/>
+                    <TextBox Width="70" Margin="8,0" Text="{Binding MaxBackupMB}"/>
+                    <TextBlock Text="MB of backups per game (oldest are removed first)" VerticalAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,22">
+                    <TextBlock Text="Look for new games every" VerticalAlignment="Center"/>
+                    <TextBox Width="70" Margin="8,0" Text="{Binding RescanMinutes}"/>
+                    <TextBlock Text="minutes" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <TextBlock Text="Where to look for games" Style="{StaticResource H2}"/>
+                <TextBlock Style="{StaticResource MutedText}" FontSize="13" Margin="0,4,0,8"
+                           Text="Folders are searched a few levels deep for game installs (GOG installers, Unity and Unreal games). Achievement files left by game releases are always checked."/>
+                <CheckBox Content="Include Steam libraries" IsChecked="{Binding ScanSteam}"/>
+                <CheckBox Content="Include Epic Games installs" IsChecked="{Binding ScanEpic}" Margin="0,4,0,8"/>
+                <ItemsControl ItemsSource="{Binding ScanFolders}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="{StaticResource Card}" CornerRadius="6" Padding="10,6" Margin="0,0,0,4">
+                                <Grid>
+                                    <TextBlock Text="{Binding}" VerticalAlignment="Center"/>
+                                    <Button Content="Remove" HorizontalAlignment="Right" Margin="0" Padding="8,2"
+                                            Command="{Binding DataContext.RemoveFolderCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Button Content="＋ Add folder" Command="{Binding AddFolderCommand}" HorizontalAlignment="Left" Margin="0,6,0,22"/>
+
+                <TextBlock Text="Steam accounts" Style="{StaticResource H2}"/>
+                <TextBlock Style="{StaticResource MutedText}" FontSize="13" Margin="0,4,0,8"
+                           Text="Achievements are read from the Steam client's local cache for the accounts you tick. Untick accounts that aren't yours (for example someone else who uses this PC). Removing an account later keeps what was already imported."/>
+                <ItemsControl ItemsSource="{Binding SteamAccounts}" Margin="0,0,0,22">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type local:SteamAccountVm}">
+                            <CheckBox Content="{Binding Label}" IsChecked="{Binding IsSelected}"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <TextBlock Text="Vault data" Style="{StaticResource H2}"/>
+                <TextBlock Style="{StaticResource MutedText}" FontSize="13" Margin="0,4,0,8"
+                           Text="Everything (database, save backups, icons) lives in one folder. Copy it to a USB drive or cloud folder to keep it safe, even across PC reinstalls."/>
+                <TextBlock Text="{Binding DataFolder}" Margin="0,0,0,8"/>
+                <Button Content="Open vault folder" Command="{Binding OpenDataFolderCommand}" HorizontalAlignment="Left"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- ============ Status bar ============ -->
+        <Border Grid.Row="2" Background="{StaticResource Panel}" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0">
+            <TextBlock Text="{Binding StatusText}" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="18,0" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+        </Border>
+    </Grid>
+</Window>
+
+
+
+
+
